@@ -14,6 +14,7 @@ export default function NewPaymentPage() {
   const [recipient, setRecipient] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
   const descriptionTooLong = description.length > DESCRIPTION_MAX_LENGTH;
 
@@ -96,14 +97,58 @@ export default function NewPaymentPage() {
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
-        <button
-          type="submit"
-          disabled={submitting || descriptionTooLong}
-          className="rounded bg-blue-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50"
-        >
-          {submitting ? 'Creating…' : 'Create Payment'}
-        </button>
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setPreviewOpen(true)}
+            className="rounded border px-4 py-2"
+          >
+            Preview
+          </button>
+          <button
+            type="submit"
+            disabled={submitting || descriptionTooLong}
+            className="rounded bg-blue-600 px-4 py-2 text-white disabled:cursor-not-allowed disabled:opacity-50"
+          >
+            {submitting ? 'Creating…' : 'Create Payment'}
+          </button>
+        </div>
       </form>
+
+      {previewOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Payment preview"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+        >
+          <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow-lg">
+            <div className="mb-4 flex items-center justify-between">
+              <h2 className="text-lg font-semibold">Payment Preview</h2>
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(false)}
+                aria-label="Close preview"
+                className="text-gray-500 hover:text-gray-700"
+              >
+                ×
+              </button>
+            </div>
+            <div className="space-y-3 text-center">
+              <p className="text-sm text-gray-500">Pay {recipient || 'merchant'}</p>
+              <p className="text-3xl font-bold">
+                {amount ? `$${amount}` : '$0.00'}
+              </p>
+              {description && (
+                <p className="text-sm text-gray-600">{description}</p>
+              )}
+              <div className="mx-auto flex h-40 w-40 items-center justify-center rounded border bg-gray-100 text-xs text-gray-500">
+                QR Code
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
