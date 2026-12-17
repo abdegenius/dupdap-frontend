@@ -166,3 +166,8 @@ Notes:
   fail the 4.5:1 threshold for normal text.
 - When introducing new brand tokens, verify contrast with a WCAG contrast checker
   before use in text/background pairings.
+
+## Handsoff notes
+
+<!-- handsoff-issue-1050 -->
+- #1050: testing: no accessibility test for the webhook creation form — ARIA labels and form association untested
