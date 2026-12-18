@@ -171,3 +171,9 @@ Notes:
 
 <!-- handsoff-issue-1050 -->
 - #1050: testing: no accessibility test for the webhook creation form — ARIA labels and form association untested
+
+<!-- handsoff-issue-1022 -->
+- #1022: dashboard: analytics chart tooltips do not show absolute values — only percentages shown
+
+<!-- handsoff-issue-1023 -->
+- #1023: dashboard: settings page bank account section shows no connection status — merchants don't know if payout is configured
